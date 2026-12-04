@@ -1,6 +1,7 @@
 #ifndef HELPER_H
 #define HELPER_H
 
-void print_board(int board[][9]);
+int **get_board_size(int *size); 
+void print_board(int **board, int n);
 
 #endif 

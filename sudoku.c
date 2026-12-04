@@ -2,14 +2,18 @@
 #include <stdio.h> 
 
 int main(void) {
-    int board[9][9]; 
+    int size; 
+    int **board = get_board_size(&size);
+    if (board == NULL) {
+        return 1; 
+    }
 
-    for (int i = 0; i < 9; i++) {
-        for (int j = 0; j < 9; j++) {
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
             board[i][j] = j; 
         }
     }    
 
-    print_board(board); 
+    print_board(board, size); 
 
 }
