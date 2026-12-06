@@ -30,8 +30,8 @@ int main(void) {
             for (int j = 0; j < size; j++) {
                 board[i][j] = 0; 
             }
-        }    
-        
+        } 
+
         int spaces_remaining = size ^ 2; 
         int row; 
         int col; 
@@ -72,7 +72,10 @@ int main(void) {
                 printf("Number must be from 1 to %d. Skipping values\n", size); 
                 continue; 
             }
-            add_value(board, row, col, value);
+
+            if (check_move(board, size, row, col, value) == 0) {
+                add_value(board, row, col, value); 
+            }
 
             spaces_remaining--; 
         } while (spaces_remaining != 0);

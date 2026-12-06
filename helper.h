@@ -13,6 +13,9 @@ void print_board(int **board, int size);
 /* Puts value at the row and col position in board */
 void add_value(int **board, int row, int col, int value); 
 
+/* Returns 0 if value at the row and col is a valid move returns 1 otherwise */
+int check_move(int **board, int size, int row, int col, int value);
+
 /* Frees an entire board of size values */
 void free_board(int **board, int size); 
 
