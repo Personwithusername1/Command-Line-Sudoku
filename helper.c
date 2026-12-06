@@ -83,6 +83,10 @@ void print_board(int **board, int size) {
 
 }
 
+void add_value(int **board, int row, int col, int value) {
+    board[row][col] = value; 
+}
+
 int check_new_game(void) {
     printf("Would you like to play a game(y/n)? ");
     char play_again = getchar();

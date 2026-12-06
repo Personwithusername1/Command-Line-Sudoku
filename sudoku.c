@@ -72,6 +72,7 @@ int main(void) {
                 printf("Number must be from 1 to %d. Skipping values\n", size); 
                 continue; 
             }
+            add_value(board, row, col, value);
 
             spaces_remaining--; 
         } while (spaces_remaining != 0);
