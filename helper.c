@@ -85,3 +85,10 @@ void print_line(int size) {
     }
     printf("-\n");
 }
+
+void greet(void) {
+    printf("\n-------------------------------------------------------\n|   Welcome to my version of command line sukoku!!!   |\n");
+    printf("|          Created in 2026 by Harland Wilson          |\n"); 
+    printf("-------------------------------------------------------\n\n");
+}
+
