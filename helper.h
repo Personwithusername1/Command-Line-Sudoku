@@ -1,8 +1,19 @@
 #ifndef HELPER_H
 #define HELPER_H
 
-int **get_board_size(int *size); 
-void print_board(int **board, int n);
+/* Returns a double pointer to a 2d array of length and width equal to size */
+int **create_board(int size); 
+
+/* Takes as input a pointer to a 2d array and prints it in the sudoku style up to size values */
+void print_board(int **board, int size);
+
+/* Prints the initial greeting */
 void greet(void);
+
+/* Frees an entire board of size values */
+void free_board(int **board, int size); 
+
+/* Checks if the program should end or play another game */
+int check_new_game(void); 
 
 #endif 

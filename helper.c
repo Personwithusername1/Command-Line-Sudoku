@@ -62,7 +62,13 @@ void print_board(int **board, int size) {
                 width_counter = 0;
             }
 
-            printf(" %2d", board[i][j]); 
+            if (board[i][j] != 0) {
+                printf(" %2d", board[i][j]); 
+            }
+            else {
+                printf("   ");
+            }
+            
             width_counter++; 
         }
         width_counter = 0; 

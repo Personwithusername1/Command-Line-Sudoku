@@ -40,23 +40,41 @@ int main(void) {
         do {
             print_board(board, size); 
 
-            printf("Enter the row of the next number: ");
+            // Get and validate user rwo input  
+            printf("Enter the row: ");
             if (scanf("%d", &row) != 1) {
                 printf("Invalid row number, skipping value\n");
                 continue;
             }
+            if (row < 0 || row > size - 1) {
+                printf("Row must be from 0 to %d. Skipping value\n", size - 1);
+                continue;  
+            }
 
+            // Get and validate user column input 
+            printf("Enter the column: ");
+            if (scanf("%d", &col) != 1) {
+                printf("Invalid column number, skipping value\n");
+                continue;
+            }
+            if (col < 0 || col > size - 1) {
+                printf("Column must be from 0 to %d. Skipping values\n", size - 1);
+                continue; 
+            }
 
+            // Get and validate the input that the user wants to input 
+            printf("Enter the number: ");
+            if (scanf("%d", &value) != 1) {
+                printf("Invalid number, skipping value\n");
+                continue;
+            }
+            if (value < 1 || value > size) {
+                printf("Number must be from 1 to %d. Skipping values\n", size); 
+                continue; 
+            }
 
             spaces_remaining--; 
         } while (spaces_remaining != 0);
-
-
-
-
-
-
         free_board(board, size); 
-
     } 
 }
