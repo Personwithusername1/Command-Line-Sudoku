@@ -4,7 +4,38 @@
 
 void print_line(int size); 
 
+int **create_board(int size) {
+    int **board = malloc(size * sizeof *board); 
+    if (board == NULL) {
+        free(board); 
+        fprintf(stderr, "Not enough memory\n"); 
+        return NULL; 
+    }
+
+    for (int i = 0; i < size; i++) {
+        board[i] = malloc(size * sizeof *board); 
+        if (board[i] == NULL) {
+            free_board(board, i); 
+            fprintf(stderr, "Not enough memory\n"); 
+            return NULL;
+        }
+    }
+    return board; 
+}
+
+void free_board(int **board, int size) {
+    for (int i = 0; i < size; i++) {
+        free(board[i]); 
+    }
+    free(board); 
+}
+
 void print_board(int **board, int size) {
+    if (size % 3 != 0) {
+        fprintf(stderr, "invalid size input\n");
+        return; 
+    }
+
     int width_counter = 0; 
     int height_counter = 0; 
 
@@ -46,33 +77,15 @@ void print_board(int **board, int size) {
 
 }
 
-int **get_board_size(int *size) {
-    printf("Enter the length of the board: ");
+int check_new_game(void) {
+    printf("Would you like to play a game(y/n)? ");
+    char play_again = getchar();
 
-    if (scanf("%d", size) != 1) {
-        fprintf(stderr, "invalid input\n"); 
-        return NULL; 
+    if (play_again != 'y') {
+        printf("Thanks for playing!\nHave a greate rest of your day\n");
+        return 1; 
     }
-    if (*size > 24 || *size < 1) {
-        fprintf(stderr, "Size must be between 1 and 9\n");
-        return NULL; 
-    }
-    if (*size % 3 != 0) {
-        fprintf(stderr, "Size must be divisable by 3\n");
-        return NULL; 
-    }
-
-    int **board = malloc(*size * sizeof *board); 
-    if (board == NULL) {
-        free(board); 
-        fprintf(stderr, "Not enough memory"); 
-        return NULL; 
-    }
-
-    for (int i = 0; i < *size; i++) {
-        board[i] = malloc(*size * sizeof *board); 
-    }
-    return board; 
+    return 0; 
 }
 
 void print_line(int size) {
@@ -91,4 +104,5 @@ void greet(void) {
     printf("|          Created in 2026 by Harland Wilson          |\n"); 
     printf("-------------------------------------------------------\n\n");
 }
+
 
