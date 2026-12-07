@@ -1,5 +1,6 @@
 #include "helper.h"
 #include <stdio.h> 
+#include <string.h> 
 
 int main(void) {
     greet();
@@ -26,11 +27,28 @@ int main(void) {
             return 1; 
         }
 
-        for (int i = 0; i < size; i++) {
-            for (int j = 0; j < size; j++) {
-                board[i][j] = 0; 
-            }
-        } 
+        // clear all input in stdio 
+        int ch; 
+        while ((ch = getchar()) != EOF && ch != '\n') {}
+
+        char difficulty[25]; 
+        printf("Would you like the difficulty to be low, medium, or high: ");
+        fgets(difficulty, sizeof(difficulty), stdin);
+        
+        printf("Difficulty: %s\n", difficulty);
+        if (strcmp(difficulty, "low\n") == 0) {
+            board = fill_board(board, size, 1); 
+        }
+        else if (strcmp(difficulty, "medium\n") == 0) {
+            board = fill_board(board, size, 2); 
+        }
+        else if (strcmp(difficulty, "high\n") == 0) {
+            board = fill_board(board, size, 3); 
+        }
+        else {
+            fprintf(stderr, "Difficulty must be either low, medium, or high\n");
+            return 1; 
+        }
 
         int spaces_remaining = size ^ 2; 
         int row; 
@@ -40,7 +58,7 @@ int main(void) {
         do {
             print_board(board, size); 
 
-            // Get and validate user rwo input  
+            // Get and validate user row input  
             printf("Enter the row: ");
             if (scanf("%d", &row) != 1) {
                 printf("Invalid row number, skipping value\n");

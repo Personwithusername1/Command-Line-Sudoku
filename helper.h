@@ -7,6 +7,8 @@ void greet(void);
 /* Returns a double pointer to a 2d array of length and width equal to size */
 int **create_board(int size); 
 
+int **fill_board(int **board, int size, int difficulty);
+
 /* Takes as input a pointer to a 2d array and prints it in the sudoku style up to size values */
 void print_board(int **board, int size);
 

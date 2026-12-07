@@ -1,6 +1,7 @@
 #include "helper.h" 
 #include <stdio.h> 
 #include <stdlib.h> 
+#include <time.h> 
 
 void print_line(int size); 
 
@@ -149,4 +150,16 @@ void greet(void) {
     printf("-------------------------------------------------------\n\n");
 }
 
+int **fill_board(int **board, int size, int difficulty) {
+    srand(time(NULL));
+
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            if (rand() % 5 > difficulty) {
+                board[i][j] = rand() % size + 1; 
+            }
+        }
+    }
+    return board; 
+}
 
