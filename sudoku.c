@@ -31,11 +31,12 @@ int main(void) {
         int ch; 
         while ((ch = getchar()) != EOF && ch != '\n') {}
 
+        // Get the difficulty 
         char difficulty[25]; 
         printf("Would you like the difficulty to be low, medium, or high: ");
         fgets(difficulty, sizeof(difficulty), stdin);
         
-        printf("Difficulty: %s\n", difficulty);
+        // Use the difficulty to create a new board
         if (strcmp(difficulty, "low\n") == 0) {
             board = fill_board(board, size, 1); 
         }

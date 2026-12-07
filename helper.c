@@ -90,35 +90,34 @@ void add_value(int **board, int row, int col, int value) {
 
 int check_move(int **board, int size, int row, int col, int value) {
     if (board[row][col] != 0) {
-        printf("There is already a number at the place you selected\n");
         return 1; 
     }
 
     // Check if it is in the same row or column 
     for (int i = 0; i < size; i++) {
         if (board[row][i] == value) {
-            printf("There is already a %d in the row selected\n", value); 
             return 1; 
         }
         if (board[i][col] == value) {
-            printf("There is already a %d in the column selected\n", value); 
             return 1; 
         }
     }
 
-    int box_size = size / 3;   // box_size = 6
-    int k_row = row / box_size;
+    int box_size = size / 3; 
+
+    // This becomes a constant used to determin where the loop should start  
+    int k_row = row / box_size; 
     int k_col = col / box_size; 
 
-    for (int i = box_size * k_row; i < box_size * (k_row + 1); i++) {
-        for (int j = box_size * k_col; j < box_size * (k_col + 1); j++) {
+    // 
+    for (int i = box_size * (k_row); i < box_size * (k_row + 1); i++) {
+        for (int j = box_size * (k_col); j < box_size * (k_col + 1); j++) {
             if (board[i][j] == value) {
-                printf("This number is already in the square\n"); 
                 return 1; 
             }
-
         }
     }
+
     return 0; 
 }
 
@@ -156,7 +155,13 @@ int **fill_board(int **board, int size, int difficulty) {
     for (int i = 0; i < size; i++) {
         for (int j = 0; j < size; j++) {
             if (rand() % 5 > difficulty) {
-                board[i][j] = rand() % size + 1; 
+                int num; 
+                do {
+                    num = rand() % size + 1; 
+
+                } while (check_move(board, size, i, j, num) != 0);
+
+                add_value(board, i, j, num);  
             }
         }
     }
